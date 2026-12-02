@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "name", "type", "language", "genres", "status", "premiered", "rating", "_links"],
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string" },
+    "type": { "type": "string" },
+    "language": { "type": ["string", "null"] },
+    "genres": { "type": "array", "items": { "type": "string" } },
+    "status": { "type": "string" },
+    "runtime": { "type": ["integer", "null"] },
+    "premiered": { "type": ["string", "null"] },
+    "ended": { "type": ["string", "null"] },
+    "rating": { "type": "object", "properties": { "average": { "type": ["number", "null"] } } },
+    "network": { "type": ["object", "null"], "properties": { "name": { "type": "string" } } },
+    "summary": { "type": ["string", "null"] },
+    "_links": { "type": "object" }
+  }
+}

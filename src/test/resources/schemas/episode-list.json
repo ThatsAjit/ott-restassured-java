@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "season", "number", "airdate"],
+    "properties": {
+      "id": { "type": "integer" },
+      "name": { "type": "string" },
+      "season": { "type": "integer" },
+      "number": { "type": ["integer", "null"] },
+      "airdate": { "type": "string" },
+      "runtime": { "type": ["integer", "null"] },
+      "summary": { "type": ["string", "null"] }
+    }
+  }
+}
