@@ -36,6 +36,21 @@ public class ShowService {
         return given().spec(client.spec()).get("/shows/{id}/seasons", showId);
     }
 
+    /** Main cast of a show: {person, character} entries. */
+    public Response cast(int showId) {
+        return given().spec(client.spec()).get("/shows/{id}/cast", showId);
+    }
+
+    /** Fuzzy people search: a list of {score, person} entries. */
+    public Response searchPeople(String query) {
+        return given().spec(client.spec()).queryParam("q", query).get("/search/people");
+    }
+
+    /** A person's cast credits with the show embedded in each credit. */
+    public Response castCredits(int personId) {
+        return given().spec(client.spec()).queryParam("embed", "show").get("/people/{id}/castcredits", personId);
+    }
+
     /** Today's broadcast schedule for a country code such as US or GB. */
     public Response schedule(String country) {
         return given().spec(client.spec()).queryParam("country", country).get("/schedule");

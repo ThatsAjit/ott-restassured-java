@@ -20,7 +20,7 @@ attached to the Cucumber report.
 
 Matching UI frameworks for the OTT domain: `ott-selenium-java` and `ott-playwright-dotnet`.
 
-## Features and scenarios (13)
+## Features and scenarios (17)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -34,6 +34,10 @@ Matching UI frameworks for the OTT domain: `ott-selenium-java` and `ott-playwrig
 | episodes | A series lists its seasons |
 | episodes | Episodes of an unknown show return 404 |
 | episodes | Today's schedule lists broadcasts with their shows |
+| cast (`@cast`) | The cast of a show lists its lead actors with their characters |
+| cast | People search finds an actor with their birthday |
+| cast | An actor's cast credits link to the shows they appeared in |
+| cast | The cast of an unknown show returns 404 |
 | ai-assisted (`@ai`) | A show name read through a legacy path is healed from the intent |
 | ai-assisted | Two nested legacy paths are healed and the values still match the show |
 | ai-assisted | A healed path is cached and reused instead of being healed again |
@@ -87,7 +91,7 @@ src/test/java/com/streambox/api/bdd/
   support/ScenarioContext.java     service and last response
   runners/TestRunner.java          Cucumber + TestNG runner
 src/test/resources/
-  features/                        shows, episodes, ai-assisted
+  features/                        shows, episodes, cast, ai-assisted
   schemas/                         show, episode-list
   config.properties
 ```
