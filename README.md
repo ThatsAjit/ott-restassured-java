@@ -20,7 +20,7 @@ attached to the Cucumber report.
 
 Matching UI frameworks for the OTT domain: `ott-selenium-java` and `ott-playwright-dotnet`.
 
-## Features and scenarios (17)
+## Features and scenarios (25)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -41,6 +41,14 @@ Matching UI frameworks for the OTT domain: `ott-selenium-java` and `ott-playwrig
 | ai-assisted (`@ai`) | A show name read through a legacy path is healed from the intent |
 | ai-assisted | Two nested legacy paths are healed and the values still match the show |
 | ai-assisted | A healed path is cached and reused instead of being healed again |
+| lookups (`@lookups`) | A show can be looked up by its IMDb id |
+| lookups | A show can be looked up by its TheTVDB id |
+| lookups | An unknown IMDb id returns 404 |
+| lookups | Alternative titles name the country they are used in |
+| lookups | The crew names the show's creators |
+| lookups | Every show image has an original resolution |
+| lookups | An episode can be fetched by season and number |
+| lookups | Episodes and cast can be embedded in the show itself |
 
 Offline, the legacy paths heal to `name`, `network.name`, `rating.average` and `premiered`; the nested
 cases are why the heuristic matches the whole normalised path before the leaf key alone.

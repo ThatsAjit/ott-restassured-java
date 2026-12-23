@@ -55,4 +55,30 @@ public class ShowService {
     public Response schedule(String country) {
         return given().spec(client.spec()).queryParam("country", country).get("/schedule");
     }
+
+    /** GET /lookup/shows?imdb=... or ?thetvdb=...; TVmaze answers with a redirect to /shows/{id}, which is followed. */
+    public Response lookup(String source, String id) {
+        return given().spec(client.spec()).queryParam(source, id).get("/lookup/shows");
+    }
+
+    public Response akas(int showId) {
+        return given().spec(client.spec()).get("/shows/{id}/akas", showId);
+    }
+
+    public Response crew(int showId) {
+        return given().spec(client.spec()).get("/shows/{id}/crew", showId);
+    }
+
+    public Response images(int showId) {
+        return given().spec(client.spec()).get("/shows/{id}/images", showId);
+    }
+
+    public Response episodeByNumber(int showId, int season, int number) {
+        return given().spec(client.spec()).queryParam("season", season).queryParam("number", number).get("/shows/{id}/episodebynumber", showId);
+    }
+
+    /** GET /shows/{id} with episodes and cast embedded under _embedded. */
+    public Response showWithEpisodesAndCast(int showId) {
+        return given().spec(client.spec()).queryParam("embed[]", "episodes", "cast").get("/shows/{id}", showId);
+    }
 }
