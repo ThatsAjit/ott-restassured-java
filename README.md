@@ -20,7 +20,7 @@ attached to the Cucumber report.
 
 Matching UI frameworks for the OTT domain: `ott-selenium-java` and `ott-playwright-dotnet`.
 
-## Features and scenarios (25)
+## Features and scenarios (38)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -49,6 +49,19 @@ Matching UI frameworks for the OTT domain: `ott-selenium-java` and `ott-playwrig
 | lookups | Every show image has an original resolution |
 | lookups | An episode can be fetched by season and number |
 | lookups | Episodes and cast can be embedded in the show itself |
+| guide (`@guide`) | The show index lists shows in id order |
+| guide | A page past the end of the index returns 404 |
+| guide | A person can be fetched by id |
+| guide | An unknown person returns 404 |
+| guide | Crew credits name the role and the show |
+| guide | A season lists its own episodes |
+| guide | Episodes of an unknown season return 404 |
+| guide | An episode can be fetched by id with its show embedded |
+| guide | An unknown episode returns 404 |
+| guide | Episodes can be found by the date they aired |
+| guide | A badly formed air date is rejected |
+| guide | The guide for a past date lists only that day's broadcasts |
+| guide | The update feed maps show ids to timestamps |
 
 Offline, the legacy paths heal to `name`, `network.name`, `rating.average` and `premiered`; the nested
 cases are why the heuristic matches the whole normalised path before the leaf key alone.

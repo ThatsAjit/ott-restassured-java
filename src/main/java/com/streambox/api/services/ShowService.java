@@ -81,4 +81,41 @@ public class ShowService {
     public Response showWithEpisodesAndCast(int showId) {
         return given().spec(client.spec()).queryParam("embed[]", "episodes", "cast").get("/shows/{id}", showId);
     }
+
+    /** One page of the full show index (up to 250 shows, ids ascending); a page past the end answers 404. */
+    public Response showIndex(int page) {
+        return given().spec(client.spec()).queryParam("page", page).get("/shows");
+    }
+
+    public Response person(int personId) {
+        return given().spec(client.spec()).get("/people/{id}", personId);
+    }
+
+    /** A person's crew credits (creator, producer, ...) with the show embedded in each credit. */
+    public Response crewCredits(int personId) {
+        return given().spec(client.spec()).queryParam("embed", "show").get("/people/{id}/crewcredits", personId);
+    }
+
+    public Response seasonEpisodes(int seasonId) {
+        return given().spec(client.spec()).get("/seasons/{id}/episodes", seasonId);
+    }
+
+    /** A single episode by its own id with the parent show embedded. */
+    public Response episode(int episodeId) {
+        return given().spec(client.spec()).queryParam("embed", "show").get("/episodes/{id}", episodeId);
+    }
+
+    /** Episodes of a show that aired on an ISO date; 404 when none did, 422 when the date is malformed. */
+    public Response episodesByDate(int showId, String date) {
+        return given().spec(client.spec()).queryParam("date", date).get("/shows/{id}/episodesbydate", showId);
+    }
+
+    public Response scheduleOn(String country, String date) {
+        return given().spec(client.spec()).queryParam("country", country).queryParam("date", date).get("/schedule");
+    }
+
+    /** Show ids updated since "day", "week" or "month", mapped to the update timestamp. */
+    public Response showUpdates(String since) {
+        return given().spec(client.spec()).queryParam("since", since).get("/updates/shows");
+    }
 }
